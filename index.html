@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05070b">
+  <title>RoboEvolve · ALOHA 10</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="ui/site.css">
+  <script defer src="ui/site.js"></script>
+  <script defer src="tasks.js"></script>
+  <script defer src="ui/demos.js"></script>
+</head>
+<body data-page="demos">
+  <header></header>
+  <main class="shell">
+    <div class="cover">
+      <h1>Robo<span>Evolve</span></h1>
+      <p class="eyebrow">ALOHA 10 <i></i> <span data-zh="专家任务演示">Expert demonstrations</span></p>
+    </div>
+    <section class="gallery" aria-label="Demos"></section>
+  </main>
+
+  <dialog aria-labelledby="movie-title">
+    <div class="cinema">
+      <div class="film-heading">
+        <span id="position"></span>
+        <h2 id="movie-title"></h2>
+        <button id="close" type="button" aria-label="Close">
+          <svg viewBox="0 0 20 20"><path d="M4 4l12 12M4 16 16 4"/></svg>
+        </button>
+      </div>
+      <div class="screen">
+        <video muted playsinline loop preload="none"></video>
+        <p id="unavailable" hidden data-zh="这段视频暂时无法播放。">This video is unavailable.</p>
+      </div>
+      <div class="controls">
+        <button id="play" type="button"></button>
+        <input id="timeline" type="range" max="1000" value="0" aria-label="Playback position">
+        <span id="time"></span>
+        <button id="speed" type="button">1×</button>
+        <button id="full" type="button" aria-label="Fullscreen">
+          <svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+        </button>
+      </div>
+      <div class="angles">
+        <button id="prev" type="button" aria-label="Previous task">
+          <svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg>
+        </button>
+        <div id="views" role="group" aria-label="Camera"></div>
+        <button id="next" type="button" aria-label="Next task">
+          <svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
