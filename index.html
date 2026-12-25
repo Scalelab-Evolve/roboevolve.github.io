@@ -3,56 +3,559 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#05070b">
-  <title>RoboEvolve · ALOHA 10</title>
+  <meta name="theme-color" content="#fcfcfa">
+  <title data-zh="RoboEvolve · 面向机器人学习的模块化仿真平台">RoboEvolve · Modular Simulation for Robot Learning</title>
+  <meta name="description" content="Explore RoboEvolve, a plugin-based simulator for robot learning with multiple physics backends, RTX rendering, 3DGS backgrounds and parallel environments.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="ui/site.css">
+  <link rel="stylesheet" href="ui/player.css">
+  <link rel="stylesheet" href="ui/scenes.css">
   <script defer src="ui/site.js"></script>
   <script defer src="tasks.js"></script>
   <script defer src="ui/demos.js"></script>
+  <script defer src="ui/arm.js"></script>
+  <script defer src="ui/films.js"></script>
+  <script defer src="ui/scenes.js"></script>
 </head>
-<body data-page="demos">
+<body data-page="overview">
   <header></header>
   <main class="shell">
-    <div class="cover">
-      <h1>Robo<span>Evolve</span></h1>
-      <p class="eyebrow">ALOHA 10 <i></i> <span data-zh="专家任务演示">Expert demonstrations</span></p>
-    </div>
-    <section class="gallery" aria-label="Demos"></section>
-  </main>
+    <section class="intro" id="top" aria-labelledby="name">
+      <div class="pitch">
+        <h1 id="name">RoboEvolve</h1>
+        <p class="tagline" data-zh="面向机器人学习的模块化仿真平台">A modular simulation platform for robot learning</p>
+        <p class="summary" data-zh="用同一套任务采集专家示范、评测策略，按需切换渲染器和物理求解器。">Collect demonstrations and evaluate policies on the same tasks, with a choice of renderers and physics solvers.</p>
+        <div class="actions">
+          <a href="#platform"><span data-zh="探索平台">Explore platform</span> ↓</a>
+          <a href="#highlights"><span data-zh="观看精彩片段">Watch highlights</span> ↘</a>
+        </div>
+      </div>
+      <figure class="illustration">
+        <canvas id="arm" width="760" height="595" role="img" aria-labelledby="arm-title"></canvas>
+        <figcaption>
+          <span id="arm-title" data-zh="机械臂倾倒液体 · 点云示意">Robotic pouring · Point cloud illustration</span>
+          <button id="motion-toggle" type="button" aria-label="Pause animation">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="resume" d="m7 5 8 5-8 5z"/></svg>
+          </button>
+        </figcaption>
+      </figure>
+    </section>
 
+    <section class="chapter" id="highlights" aria-labelledby="reel-title">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow"><i>01</i><span data-zh="十项双臂操作任务">10 bimanual tasks</span></p>
+          <h2 id="reel-title" data-zh="任务概览">Task overview</h2>
+        </div>
+        <p data-zh="从桌面和实验室操作到移动抓取，看看双臂如何配合。">See how two arms work together at a desk, in the lab and on the move.</p>
+      </div>
+      <figure>
+        <div class="reel-frame">
+          <video id="reel" muted playsinline loop preload="none" aria-labelledby="reel-title"></video>
+          <button class="round-toggle" id="reel-play" type="button" aria-label="Play">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="resume" d="m7 5 8 5-8 5z"/></svg>
+          </button>
+          <button id="reel-full" type="button" aria-label="Fullscreen"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+        </div>
+        <figcaption>
+          <div>
+            <span data-zh="专家示范节选 · 1–2 倍速">Expert highlights · 1–2× speed</span>
+          </div>
+          <div id="cuts" role="group" aria-labelledby="reel-title">
+            <button type="button" data-time="0" aria-pressed="true" data-zh="总览">Overview</button>
+            <button type="button" data-time="4" aria-pressed="false" data-zh="铰接">Articulation</button>
+            <button type="button" data-time="8" aria-pressed="false" data-zh="精细操作">Precision</button>
+            <button type="button" data-time="12" aria-pressed="false" data-zh="移动">Mobile</button>
+            <button type="button" data-time="16" aria-pressed="false" data-zh="流体与布料">Materials</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="platform" aria-labelledby="platform-title">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow"><i>02</i><span data-zh="六层架构">Six layers</span></p>
+          <h2 id="platform-title" data-zh="仿真架构">Simulation architecture</h2>
+        </div>
+        <p data-zh="策略下发动作，仿真器返回图像和状态。点选各层查看分工。">Policies send actions and receive images and state. Select a layer to explore its role.</p>
+      </div>
+      <div class="architecture">
+        <div class="layer-stack" role="group" aria-labelledby="platform-title">
+          <button type="button" data-layer="strategy" aria-pressed="true" aria-controls="layer-detail">
+            <span class="layer-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l8-5 10 5-10 5zM3 12l8 5 10-5M3 16l8 5 10-5"/></svg><strong data-zh="策略">Strategy</strong></span>
+            <span class="components">
+              <span><b data-zh="VLA / WAM">VLA / WAM</b><small data-zh="操作策略">Manipulation</small></span>
+              <span><b data-zh="强化学习">RL policy</b><small data-zh="奖励优化">Reward</small></span>
+              <span><b data-zh="智能体">Agent</b><small data-zh="任务规划">Planning</small></span>
+              <span><b data-zh="其他策略">Other policies</b><small data-zh="混合控制">Hybrid control</small></span>
+            </span>
+          </button>
+          <button type="button" data-layer="plugin" aria-pressed="false" aria-controls="layer-detail">
+            <span class="layer-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6zM4 14h6v6H4z"/></svg><strong data-zh="插件">Plugin</strong></span>
+            <span class="components">
+              <span><b data-zh="工具">Tool</b><small data-zh="逆解与规划">IK & planning</small></span>
+              <span><b data-zh="技能">Skill</b><small data-zh="抓取与旋转">Grasp & rotate</small></span>
+              <span><b data-zh="感知">Perception</b><small data-zh="状态估计">Estimation</small></span>
+              <span><b data-zh="检查">Check</b><small data-zh="判定与奖励">Success & reward</small></span>
+            </span>
+          </button>
+          <button type="button" data-layer="interface" aria-pressed="false" aria-controls="layer-detail">
+            <span class="layer-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h19l-4-4m4 14H2l4 4M14 4v6M9 14v6"/></svg><strong data-zh="接口">Interface</strong></span>
+            <span class="components">
+              <span><b data-zh="动作">Action</b><small data-zh="机器人指令">Robot commands</small></span>
+              <span><b data-zh="场景交互">Interaction</b><small data-zh="对象与属性">Objects & properties</small></span>
+              <span><b data-zh="观测授权">Authorization</b><small data-zh="访问范围">Visibility</small></span>
+            </span>
+          </button>
+          <button type="button" data-layer="observation" aria-pressed="false" aria-controls="layer-detail">
+            <span class="layer-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><strong data-zh="观测">Observation</strong></span>
+            <span class="components">
+              <span><b data-zh="图像">Images</b><small data-zh="RGB 与深度">RGB & depth</small></span>
+              <span><b data-zh="机器人状态">Robot state</b><small data-zh="关节与速度">Joints & velocity</small></span>
+              <span><b data-zh="传感器">Sensors</b><small data-zh="受力信息">Forces</small></span>
+              <span><b data-zh="环境">Environment</b><small data-zh="位姿与接触">Poses & contacts</small></span>
+            </span>
+          </button>
+          <button type="button" data-layer="scene" aria-pressed="false" aria-controls="layer-detail">
+            <span class="layer-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10"/></svg><strong data-zh="场景">Scene</strong></span>
+            <span class="components">
+              <span><b data-zh="场景对象">Actor</b><small data-zh="物体与关节">Bodies & joints</small></span>
+              <span><b data-zh="机器人">Robot</b><small data-zh="本体与运动学">Embodiment</small></span>
+              <span><b data-zh="传感器">Sensor</b><small data-zh="相机配置">Cameras</small></span>
+              <span><b data-zh="背景">Background</b><small data-zh="光照与材质">Light & material</small></span>
+            </span>
+          </button>
+          <button type="button" data-layer="engine" aria-pressed="false" aria-controls="layer-detail">
+            <span class="layer-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><strong data-zh="引擎">Engine</strong></span>
+            <span class="components">
+              <span><b data-zh="渲染">Renderer</b><small data-zh="相机成像">Camera images</small></span>
+              <span><b data-zh="Fabric">Fabric</b><small data-zh="共享场景数据">Shared scene data</small></span>
+              <span><b data-zh="物理求解">Physics</b><small data-zh="运动与接触">Motion & contact</small></span>
+            </span>
+          </button>
+        </div>
+        <div class="case-study">
+          <div class="case-screen">
+            <video id="case-clip" poster="media/case.jpg" data-view="third" muted playsinline loop preload="none" aria-label="Pouring"></video>
+            <button id="case-play" type="button" class="round-toggle" aria-label="Play">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="resume" d="m7 5 8 5-8 5z"/></svg>
+            </button>
+            <span id="case-camera"></span>
+          </div>
+          <div class="detail" id="layer-detail" aria-live="polite">
+            <div data-view="third" data-at="2.5">
+              <h3 data-zh="策略层 · 决策与控制">Strategy · Decision and control</h3>
+              <p data-zh="脚本专家和通过 XPolicyLab 接入的策略共用任务与成功判据。">Scripted experts and policies connected through XPolicyLab share the same tasks and success checks.</p>
+            </div>
+            <div data-view="third" data-at="10.9" hidden>
+              <h3 data-zh="插件层 · 技能与判定">Plugins · Skills and checks</h3>
+              <p data-zh="插件提供感知、运动规划、操作技能和任务判定。">Plugins handle perception, motion planning, manipulation skills and success checks.</p>
+            </div>
+            <div data-view="head" data-at="7.4" hidden>
+              <h3 data-zh="接口层 · 指令与访问权限">Interface · Commands and access</h3>
+              <p data-zh="接口控制机器人和场景，并限定策略能读取的观测。">The interface controls robots and objects and limits what each policy can observe.</p>
+            </div>
+            <div data-view="all" data-at="5.6" hidden>
+              <h3 data-zh="观测层 · 多模态状态">Observations · Multimodal state</h3>
+              <p data-zh="按环境汇集相机图像、关节状态和物体位姿。">Each environment reports camera images, joint states and object poses.</p>
+            </div>
+            <div data-view="third" data-at="0.4" hidden>
+              <h3 data-zh="场景层 · 机器人与环境">Scene · Robots and environments</h3>
+              <p data-zh="机器人、物体、传感器和背景组成场景，可在回合间改变布局。">Scenes combine robots, objects, sensors and backgrounds. Layouts can vary between runs.</p>
+            </div>
+            <div data-view="third" data-at="8.1" hidden>
+              <h3 data-zh="引擎层 · 物理与渲染">Engine · Physics and rendering</h3>
+              <p data-zh="物理后端计算运动和形变，渲染前端根据更新后的场景生成图像。">Physics updates motion and deformation. The renderer turns each scene into camera images.</p>
+            </div>
+          </div>
+          <button class="guide" id="case-measurements" type="button" aria-haspopup="dialog"><span data-zh="示例 · 倒饮料的成功判据">Example · Pouring success criteria</span> ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="engines" aria-labelledby="engine-title">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow"><i>03</i><span data-zh="仿真引擎">Simulation engines</span></p>
+          <h2 id="engine-title" data-zh="多渲染前端与物理后端">Rendering frontends and physics backends</h2>
+        </div>
+        <p data-zh="物理后端求解运动与接触。渲染前端从 Fabric 读取几何和位姿，生成相机图像。">Physics resolves motion and contact. Renderers read geometry and poses through Fabric to produce camera images.</p>
+      </div>
+      <div class="split reverse">
+        <div class="copy">
+          <div class="detail" id="engine-detail" aria-live="polite">
+            <div><h3>Isaac RTX</h3><p data-zh="使用光线追踪呈现材质、反射和阴影。">Ray tracing captures surface materials, reflections and shadows.</p></div>
+            <div hidden><h3>OVRTX</h3><p data-zh="随场景更新几何形状，呈现液面和布料的变化。">OVRTX updates geometry as liquid surfaces and cloth change shape.</p></div>
+            <div hidden><h3>MuJoCo OpenGL</h3><p data-zh="本版支持刚体与铰接物体渲染。">This renderer supports rigid bodies and articulated objects.</p></div>
+            <div hidden><h3>LambdaSim</h3><p data-zh="在 NVIDIA 显卡上原生渲染仿真场景。">LambdaSim renders simulated scenes natively on NVIDIA GPUs.</p></div>
+            <div hidden><h3>Newton</h3><p data-zh="桌面和移动任务默认使用 Newton MJWarp 求解接触与关节运动。">Newton MJWarp handles contact and joint motion in tabletop and mobile tasks.</p></div>
+            <div hidden><h3>MuJoCo</h3><p data-zh="在 AutoBio 任务中求解夹爪、试管和管盖的接触。">MuJoCo handles contact between grippers, tubes and caps in AutoBio tasks.</p></div>
+            <div hidden><h3>PhysX</h3><p data-zh="快速采集时可搭配 MuJoCo OpenGL 渲染刚体和铰接物体。">For fast collection, PhysX simulates rigid and articulated objects while MuJoCo OpenGL renders them.</p></div>
+            <div hidden><h3>LambdaSim</h3><p data-zh="模拟倒饮料时的液体流动和叠衣时的布料形变。">LambdaSim models liquid flow during pouring and cloth deformation during folding.</p></div>
+          </div>
+          <div id="engine-shots"></div>
+          <a class="guide" id="engine-guide" target="_blank" rel="noreferrer"><span data-zh="查看引擎文档">Engine guide</span> ↗</a>
+          <a href="#compare-renders" class="guide" data-zh="对比渲染结果 ↓">Compare renderers ↓</a>
+          <a href="#scenes" class="guide" data-zh="探索场景资产 ↓">Scene assets ↓</a>
+        </div>
+        <figure class="engine-map" aria-labelledby="engine-title">
+          <h3 id="render-label" data-zh="渲染前端">Rendering frontends</h3>
+          <div class="engines" role="group" aria-labelledby="render-label">
+            <button type="button" data-engine="isaac" aria-pressed="true" aria-controls="engine-detail">Isaac RTX</button>
+            <button type="button" data-engine="ovrtx" aria-pressed="false" aria-controls="engine-detail">OVRTX</button>
+            <button type="button" data-engine="opengl" aria-pressed="false" aria-controls="engine-detail">MuJoCo</button>
+            <button type="button" data-engine="lambdarender" aria-pressed="false" aria-controls="engine-detail">LambdaSim</button>
+          </div>
+          <svg class="traces" preserveAspectRatio="none" viewBox="0 0 600 64" aria-hidden="true">
+            <path pathLength="100" d="M300 64 C300 22 75 42 75 0"/>
+            <path pathLength="100" d="M300 64 C300 22 225 42 225 0"/>
+            <path pathLength="100" d="M300 64 C300 22 375 42 375 0"/>
+            <path pathLength="100" d="M300 64 C300 22 525 42 525 0"/>
+          </svg>
+          <div class="core"><img src="mark.svg" width="26" height="26" alt="">Fabric<span data-zh="共享场景数据">Shared scene data</span></div>
+          <svg class="traces" preserveAspectRatio="none" viewBox="0 0 600 64" aria-hidden="true">
+            <path pathLength="100" d="M75 64 C75 22 300 42 300 0"/>
+            <path pathLength="100" d="M225 64 C225 22 300 42 300 0"/>
+            <path pathLength="100" d="M375 64 C375 22 300 42 300 0"/>
+            <path pathLength="100" d="M525 64 C525 22 300 42 300 0"/>
+          </svg>
+          <div class="engines" role="group" aria-labelledby="physics-label">
+            <button type="button" data-engine="newton" aria-pressed="false" aria-controls="engine-detail">Newton</button>
+            <button type="button" data-engine="mujoco" aria-pressed="false" aria-controls="engine-detail">MuJoCo</button>
+            <button type="button" data-engine="physx" aria-pressed="false" aria-controls="engine-detail">PhysX</button>
+            <button type="button" data-engine="lambda" aria-pressed="false" aria-controls="engine-detail">LambdaSim</button>
+          </div>
+          <h3 id="physics-label" data-zh="物理后端">Physics backends</h3>
+          <div id="engine-objects" aria-hidden="true"></div>
+          <figcaption data-zh="图中为可选适配器，适用组合取决于任务和硬件。">Available combinations depend on the task, installed dependencies and hardware.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="cameras" aria-labelledby="camera-title">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow"><i>04</i><span data-zh="多视角观测">Camera views</span></p>
+          <h2 id="camera-title" data-zh="渲染对比">Renderer comparison</h2>
+        </div>
+        <p data-zh="固定场景、资产和初始位姿，对比不同渲染器的画面。">Compare renderers with the same scene, assets and initial poses.</p>
+      </div>
+      <div class="strip-tools">
+        <div class="switcher" id="camera-source" role="group" aria-labelledby="render-label">
+          <button type="button" aria-pressed="true" data-source="isaac_rtx">Isaac RTX</button>
+          <button type="button" aria-pressed="false" data-source="ovrtx">OVRTX</button>
+          <button type="button" aria-pressed="false" data-source="mujoco">MuJoCo</button>
+          <button type="button" aria-pressed="false" data-source="lambdasim">LambdaSim</button>
+          <button type="button" aria-pressed="false" id="compare-renders" data-zh="对比渲染">Compare</button>
+        </div>
+        <div class="switcher" id="camera-kind" role="group" aria-labelledby="camera-title">
+          <button type="button" id="pose-mode" aria-pressed="false" data-zh="固定姿态">Fixed pose</button>
+          <button type="button" id="motion-mode" aria-pressed="true" data-zh="动作片段">Motion</button>
+        </div>
+      </div>
+      <div id="take-picker" aria-labelledby="camera-title" role="group"></div>
+      <div class="camera-meta" aria-live="polite">
+        <h3 id="take-name"></h3><span id="take-physics"></span>
+        <button type="button" id="camera-play"></button>
+        <div id="compare-view" class="switcher" role="group" hidden></div>
+      </div>
+      <div id="camera-row"></div>
+      <div class="under-strip">
+        <p class="note" id="scene-camera-note" data-zh="头部和双腕画面供策略使用，第三视角供回看。">The policy uses head and wrist images. The external view is for review.</p>
+        <p class="note" id="pose-note" hidden data-zh="相机标定一致。点选画面可放大。">Camera calibration is matched. Select an image to enlarge it.</p>
+        <p class="note" id="match-note" hidden data-zh="按仿真时间同步。独立回合的接触和完成时刻可能不同。">Clips share a simulation clock. Contact and completion times may differ across independent runs.</p>
+        <p class="note" id="geometry-note" hidden data-zh="MuJoCo OpenGL 暂不支持流体和布料。">MuJoCo OpenGL does not render fluids or cloth in this release.</p>
+        <button class="guide" id="play-all" type="button" aria-haspopup="dialog" data-zh="四路同步回放 ↗">Full replay ↗</button>
+      </div>
+    </section>
+
+    <section class="chapter" id="scenes" aria-labelledby="scene-title">
+      <div class="exhibit">
+        <div class="chapter-head">
+          <div>
+            <p class="eyebrow"><i>05</i><span data-zh="物体、背景与光照">Objects, backgrounds and light</span></p>
+            <h2 id="scene-title" data-zh="场景资产">Scene assets</h2>
+          </div>
+          <p data-zh="从试管到落地烤箱，按仿真比例查看物体尺寸。">Compare objects at simulation scale, from a test tube to a floor-standing oven.</p>
+        </div>
+        <button type="button" class="collection zoomable" data-set="objects" aria-haspopup="dialog">
+          <img loading="lazy" src="media/scenes/collection.webp" width="2400" height="1200" alt="">
+          <span data-zh="ALOHA 全身与操作物体合影">ALOHA with clothing, electronics, drinks and lab equipment at simulation scale</span>
+        </button>
+        <div class="switcher" id="object-view" role="group" aria-labelledby="scene-title">
+          <button type="button" aria-controls="object-sheet" aria-pressed="false" data-zh="等比例对比">Compare sizes</button>
+          <button type="button" aria-controls="object-sheet" aria-pressed="true" data-zh="单体特写">Close-ups</button>
+        </div>
+        <div id="object-sheet" role="group" aria-labelledby="scene-title"></div>
+        <p class="note" data-zh="合影和特写为离线渲染。点选物体查看关联任务。">The collection and close-ups are offline renders. Select an object to see its task.</p>
+      </div>
+
+      <div class="exhibit" id="backgrounds" aria-labelledby="room-title">
+        <div class="chapter-head">
+          <h3 id="room-title" data-zh="3DGS 背景与仿真前景">3DGS backgrounds and simulated foregrounds</h3>
+          <p data-zh="同一帧，分别查看可交互的前景、3DGS 背景和合成结果。">View the interactive foreground, the 3DGS background and the composite for one frame.</p>
+        </div>
+        <div class="room-grid">
+          <div>
+            <h3 data-zh="前景、背景与合成">Foreground to composite</h3>
+            <figure class="passes">
+              <img id="scene-image" loading="lazy" width="960" height="720" src="media/third-composite.png" alt="">
+              <div id="scene-layers" role="group" aria-labelledby="room-title">
+                <button type="button" aria-pressed="false">
+                  <img loading="lazy" src="media/third-foreground.png" alt="">
+                  <span data-zh="前景">Foreground</span>
+                </button>
+                <button type="button" aria-pressed="false">
+                  <img loading="lazy" src="media/third-background.png" alt="">
+                  <span data-zh="3DGS 背景">3DGS background</span>
+                </button>
+                <button type="button" aria-pressed="true">
+                  <img loading="lazy" src="media/third-composite.png" alt="">
+                  <span data-zh="合成画面">Composite</span>
+                </button>
+              </div>
+              <figcaption data-zh="打开笔记本 · 第三视角">Open a laptop · Third person</figcaption>
+            </figure>
+            <div class="scene-actions">
+              <button type="button" data-example="open_laptop" data-view="all" data-renderer="isaac_rtx" aria-haspopup="dialog" data-zh="Isaac RTX 四视角">Isaac RTX replay</button>
+              <button type="button" data-example="open_laptop" data-view="all" data-renderer="mujoco" aria-haspopup="dialog" data-zh="MuJoCo 四视角">MuJoCo replay</button>
+              <button type="button" data-example="open_laptop" data-view="all" data-renderer="ovrtx" aria-haspopup="dialog" data-zh="OVRTX 四视角">OVRTX replay</button>
+            </div>
+          </div>
+          <div>
+            <div class="strip-tools">
+              <h3 data-zh="室内漫游">Room tours</h3>
+              <button type="button" id="rooms-play"></button>
+            </div>
+            <div id="room-studies"></div>
+            <p class="note credits"><span data-zh="RoboEvolve 渲染 · 场景来源">Rendered in RoboEvolve with</span> <a target="_blank" rel="noreferrer" href="https://huggingface.co/datasets/spatialverse/InteriorGS">InteriorGS</a> · SpatialVerse Research Team, Manycore Tech Inc. · <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2510.21307" data-zh="论文 ↗">Paper ↗</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exhibit" id="lighting" aria-labelledby="light-title">
+        <div class="chapter-head">
+          <h3 id="light-title" data-zh="HDR 环境光">HDR environment lighting</h3>
+          <p data-zh="固定相机和物体，观察微波炉门板的反射与玻璃杯的投影。">Compare reflections on the microwave door and the shadow of the glass. Only the lighting changes.</p>
+        </div>
+        <div id="light-studies"></div>
+        <p class="note" data-zh="使用 USD 模型和 HDR 环境贴图，通过 Blender Cycles 离线渲染。">Offline renders in Blender Cycles using USD models and HDR environment maps.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="tasks" aria-labelledby="task-title">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow"><i>06</i><span data-zh="任务与专家示范">Tasks and demonstrations</span></p>
+          <h2 id="task-title" data-zh="操作任务集">Manipulation suite</h2>
+        </div>
+        <p data-zh="选择一类物理交互，查看任务示范和成功判据。">Select an interaction to see a demonstration and its success criteria.</p>
+      </div>
+      <div class="split" id="examples">
+        <div class="copy">
+          <div id="physics-demos" role="group" aria-label="Physics examples">
+            <button type="button" data-demo="autobio_transfer_tube">
+              <svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10"/></svg>
+              <span data-zh="刚体">Rigid bodies</span>
+            </button>
+            <button type="button" data-demo="open_laptop">
+              <svg viewBox="0 0 24 24"><path d="m3 19 6-10m6-1 6 7M2 21h9m-4-2 5-8m6 7-5-6"/><circle cx="12" cy="7" r="3.5"/><circle cx="19.5" cy="16.5" r="2"/></svg>
+              <span data-zh="铰接物体">Articulated</span>
+            </button>
+            <button type="button" data-demo="pour_drink">
+              <svg viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8.5 15q.1 3 3.5 3.5"/></svg>
+              <span data-zh="流体">Fluids</span>
+            </button>
+            <button type="button" data-demo="fold_cloth">
+              <svg viewBox="0 0 24 24"><path d="M2 8c5-9 15 5 20-3l-2 12c-6 7-13-6-18 2Zm0 6c6-8 13 6 19-3M9 5 8 17m8-9-2 11"/></svg>
+              <span data-zh="柔性体">Deformables</span>
+            </button>
+          </div>
+          <p id="example-goal" aria-live="polite"></p>
+        </div>
+        <div class="spotlight">
+          <div class="stage" data-task="pour_drink">
+            <div class="cinema">
+              <div class="film-heading">
+                <span id="position"></span>
+                <h2 id="movie-title"></h2>
+                <label class="renderer-choice">
+                  <span data-zh="渲染器">Renderer</span>
+                  <select id="renderer" aria-label="Renderer">
+                    <option value="isaac_rtx">Isaac RTX</option>
+                    <option value="ovrtx">OVRTX</option>
+                    <option value="mujoco">MuJoCo</option>
+                    <option value="lambdasim">LambdaSim</option>
+                  </select>
+                </label>
+                <span id="fixed-renderer" hidden>Isaac RTX</span>
+                <button id="close" type="button" aria-label="Close">
+                  <svg viewBox="0 0 20 20"><path d="M4 4l12 12M4 16 16 4"/></svg>
+                </button>
+              </div>
+              <div class="screen">
+                <video muted playsinline loop preload="none"></video>
+                <p id="unavailable" hidden data-zh="这段视频暂时无法播放。">This video is unavailable.</p>
+              </div>
+              <div class="controls">
+                <button id="play" type="button"></button>
+                <input id="timeline" type="range" max="1000" value="0" aria-label="Playback position">
+                <span id="time"></span>
+                <button id="speed" type="button">1×</button>
+                <button id="full" type="button" aria-label="Fullscreen">
+                  <svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+                </button>
+              </div>
+              <div class="angles">
+                <button id="prev" type="button" aria-label="Previous task">
+                  <svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg>
+                </button>
+                <div id="views" role="group" aria-label="Camera"></div>
+                <button id="next" type="button" aria-label="Next task">
+                  <svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="overlay">
+              <span id="feature-physics"></span>
+              <button type="button" id="inspect" aria-haspopup="dialog" data-zh="查看实测回合 ↗">Inspect measured run ↗</button>
+            </div>
+            <button type="button" id="watch" aria-haspopup="dialog">
+              <span id="feature-name"></span>
+              <svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            </button>
+            <button type="button" id="preview-play">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path class="resume" d="M5 3 16 10 5 17Z"/>
+                <path class="pause" d="M7 4v12m6-12v12"/>
+              </svg>
+            </button>
+            <div class="progress"></div>
+          </div>
+        </div>
+        </div>
+        <div id="gallery" class="subsection">
+          <div class="section-head">
+            <div>
+              <h3 data-zh="多回合专家示范">Expert demonstrations by task</h3>
+              <p class="note" data-zh="39 条 Isaac RTX 示范，每项任务 3 至 5 个回合。">39 Isaac RTX demonstrations with three to five runs per task.</p>
+            </div>
+          </div>
+          <div class="strip-tools gallery-tools">
+            <div id="filters" role="group" aria-labelledby="task-title"></div>
+            <button type="button" id="change-scenes" hidden>
+              <span data-zh="换一组场景">Show other scenes</span> ↻
+            </button>
+          </div>
+          <div class="gallery"></div>
+          <div class="gallery-foot">
+            <p class="availability"></p>
+            <button id="preview-toggle" type="button" hidden></button>
+          </div>
+      </div>
+    </section>
+
+    <section id="performance" class="chapter" aria-labelledby="performance-title">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow"><i>07</i><span data-zh="单卡并行仿真">Single-GPU parallelism</span></p>
+          <h2 id="performance-title" data-zh="仿真性能">Simulation performance</h2>
+        </div>
+        <p data-zh="以下为单张 RTX 4090（48 GB）上各任务已验证的最高并行数。每组观测包含头部和双腕三路 320 × 240 RGB 图像。">Largest verified batch for each task on one RTX 4090 (48 GB). Each observation set includes three 320 × 240 RGB images from the head and wrist cameras.</p>
+      </div>
+      <div class="scale-picker" role="group" aria-labelledby="performance-title">
+        <button type="button" aria-controls="rigid-results" aria-pressed="true">
+          <span class="pose-frame" data-view="head"><img loading="lazy" src="media/scenes/poses/turn_switch-isaac_rtx.webp" alt=""></span>
+          <span><strong data-zh="刚体">Rigid bodies</strong><small data-zh="拨动开关">Flip a switch</small></span>
+          <span class="scale-count"><b></b> <small data-zh="个环境">envs</small></span>
+        </button>
+        <button type="button" aria-controls="fluid-results" aria-pressed="false">
+          <span class="pose-frame" data-view="head"><img loading="lazy" src="media/scenes/poses/pour_drink-isaac_rtx.webp" alt=""></span>
+          <span><strong data-zh="流体">Fluids</strong><small data-zh="倒饮料">Pour a drink</small></span>
+          <span class="scale-count"><b></b> <small data-zh="个环境">envs</small></span>
+        </button>
+        <button type="button" aria-controls="cloth-results" aria-pressed="false">
+          <span class="pose-frame" data-view="head"><img loading="lazy" src="media/scenes/poses/fold_cloth-isaac_rtx.webp" alt=""></span>
+          <span><strong data-zh="柔性体">Cloth</strong><small data-zh="叠衣服">Fold a shirt</small></span>
+          <span class="scale-count"><b></b> <small data-zh="个环境">envs</small></span>
+        </button>
+      </div>
+      <table id="task-performance" aria-labelledby="performance-title" aria-describedby="task-speed-note">
+        <thead>
+          <tr>
+            <th scope="col" data-zh="并行环境数">Parallel environments</th>
+            <th scope="col" data-zh="观测组 / 秒">RGB sets / s</th>
+            <th scope="col"><span data-zh="显存峰值">Peak VRAM</span> (GiB)</th>
+          </tr>
+        </thead>
+        <tbody id="rigid-results">
+          <tr data-envs="1" data-ms="145.638128" data-mib="5939"></tr>
+          <tr data-envs="8" data-ms="184.566504" data-mib="9520"></tr>
+          <tr data-envs="32" data-ms="356.861746" data-mib="19795"></tr>
+          <tr data-envs="64" data-ms="613.775393" data-mib="30105"></tr>
+          <tr data-envs="96" data-ms="938.416469" data-mib="43528"></tr>
+        </tbody>
+        <tbody id="fluid-results" hidden>
+          <tr data-envs="1" data-ms="1858.554698" data-mib="11074"></tr>
+          <tr data-envs="8" data-ms="2615.228246" data-mib="18440"></tr>
+          <tr data-envs="16" data-ms="3765.764326" data-mib="23635"></tr>
+          <tr data-envs="32" data-ms="5321.326391" data-mib="34447"></tr>
+          <tr data-envs="40" data-ms="6045.352499" data-mib="38611"></tr>
+          <tr data-envs="48" data-ms="6916.117454" data-mib="42736"></tr>
+        </tbody>
+        <tbody id="cloth-results" hidden>
+          <tr data-envs="1" data-ms="714.631407" data-mib="10776"></tr>
+          <tr data-envs="8" data-ms="752.137304" data-mib="14797"></tr>
+          <tr data-envs="16" data-ms="835.077020" data-mib="18515"></tr>
+          <tr data-envs="32" data-ms="1665.700423" data-mib="26883"></tr>
+          <tr data-envs="48" data-ms="2107.999161" data-mib="33270"></tr>
+          <tr data-envs="64" data-ms="2793.360923" data-mib="38370"></tr>
+          <tr data-envs="72" data-ms="3295.610972" data-mib="41506"></tr>
+          <tr data-envs="76" data-ms="3039.755520" data-mib="44918"></tr>
+          <tr data-envs="80" data-ms="3307.173437" data-mib="45319"></tr>
+        </tbody>
+      </table>
+      <p id="task-speed-note" class="note" data-zh="倒饮料（Vulkan）和叠衣（CUDA）按整批专家任务计时，包含失败回合。刚体采用固定姿态。Isaac RTX 每 4 个控制步采集一组。">Pouring (Vulkan) and folding (CUDA) measurements cover complete batches of expert episodes, including failures. The rigid-body test uses a fixed pose. Isaac RTX captures one set every four control steps.</p>
+    </section>
+
+    <section class="chapter" id="coming-soon" aria-labelledby="upcoming-title">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow"><i>08</i><span data-zh="敬请期待">Coming soon</span></p>
+          <h2 id="upcoming-title" data-zh="未来计划">Roadmap</h2>
+        </div>
+        <p data-zh="我们将引入更多机器人本体和复杂任务，加入多物理场求解器，支持多机器人协作。">We plan to add more robots and complex tasks, expand support for multiphysics solvers and enable teams of robots to work together.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"></footer>
   <dialog aria-labelledby="movie-title">
-    <div class="cinema">
-      <div class="film-heading">
-        <span id="position"></span>
-        <h2 id="movie-title"></h2>
-        <button id="close" type="button" aria-label="Close">
-          <svg viewBox="0 0 20 20"><path d="M4 4l12 12M4 16 16 4"/></svg>
-        </button>
-      </div>
-      <div class="screen">
-        <video muted playsinline loop preload="none"></video>
-        <p id="unavailable" hidden data-zh="这段视频暂时无法播放。">This video is unavailable.</p>
-      </div>
-      <div class="controls">
-        <button id="play" type="button"></button>
-        <input id="timeline" type="range" max="1000" value="0" aria-label="Playback position">
-        <span id="time"></span>
-        <button id="speed" type="button">1×</button>
-        <button id="full" type="button" aria-label="Fullscreen">
-          <svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
-        </button>
-      </div>
-      <div class="angles">
-        <button id="prev" type="button" aria-label="Previous task">
-          <svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg>
-        </button>
-        <div id="views" role="group" aria-label="Camera"></div>
-        <button id="next" type="button" aria-label="Next task">
-          <svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg>
-        </button>
-      </div>
+    <aside class="task-info">
+      <p class="family"><span id="family"></span> · <span id="backend"></span></p>
+      <div id="runs" role="group" aria-label="Expert runs"></div>
+      <h3 data-zh="仿真器检查什么">What the simulator checks</h3>
+      <p id="task-goal"></p>
+      <button id="switch-run" type="button" hidden></button>
+      <section id="checkpoints" hidden>
+        <p data-zh="实测回合 · 点击跳转到对应画面">Measured run · Select a frame</p>
+        <div id="moments"></div>
+        <p id="explain" aria-live="polite"></p>
+      </section>
+      <h3 data-zh="策略能看到什么">What the policy sees</h3>
+      <p id="inputs"></p>
+      <p id="camera-note"></p>
+    </aside>
+  </dialog>
+  <dialog id="study" aria-labelledby="study-title">
+    <div class="study-controls">
+      <button id="study-prev" type="button">←</button>
+      <span id="study-title" aria-live="polite"></span>
+      <button id="study-next" type="button">→</button>
+      <button id="study-close" type="button" autofocus>×</button>
     </div>
+    <div id="study-media"></div>
+    <button type="button" id="related-demo" hidden></button>
   </dialog>
 </body>
 </html>

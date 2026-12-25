@@ -3,32 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#05070b">
+  <meta name="theme-color" content="#fcfcfa">
   <title>Leaderboard · RoboEvolve</title>
+  <meta name="description" content="Success rates for the π0.5 policy after supervised fine-tuning and online reinforcement learning on the RoboEvolve manipulation suite.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="ui/site.css">
   <script defer src="ui/site.js"></script>
+  <script defer src="tasks.js"></script>
   <script defer src="scores.js"></script>
   <script defer src="ui/leaderboard.js"></script>
 </head>
 <body data-page="leaderboard">
   <header></header>
-  <main class="shell board">
-    <p class="eyebrow">ALOHA 10 <i></i> <span data-zh="单任务抽测">Single-task pilot</span></p>
-    <h1>Leaderboard</h1>
+  <main id="top" class="shell board">
+    <div class="results-intro">
+      <div>
+        <p class="eyebrow"><strong>π0.5</strong> · <span data-zh="操作任务集 · 成功率">Manipulation suite · Success rates</span></p>
+        <h1 data-zh="排行榜">Leaderboard</h1>
+        <p id="finding"></p>
+      </div>
+      <figure class="means">
+        <figcaption id="coverage"></figcaption>
+        <div><span>SFT</span><i aria-hidden="true"></i><b></b></div>
+        <div><span>RL · ODE</span><i aria-hidden="true"></i><b></b></div>
+        <p><span data-zh="较 SFT 平均提升">Average gain</span> <strong id="mean-gain"></strong> <span data-zh="个百分点">percentage points</span></p>
+      </figure>
+    </div>
+    <div class="score-tools">
+      <div class="switcher" role="group" aria-label="Tasks">
+        <button type="button" aria-pressed="true"><span data-zh="全部任务">All tasks</span> <small></small></button>
+        <button type="button" aria-pressed="false"><span data-zh="可对比任务">Matched tasks</span> <small></small></button>
+      </div>
+      <a id="protocol" target="_blank" rel="noreferrer"><span data-zh="评测方法">Evaluation protocol</span> ↗</a>
+    </div>
     <div class="ledger">
-      <table aria-label="Success rates">
+      <table aria-label="Task success rates" aria-describedby="score-note">
         <thead>
           <tr>
-            <th scope="col" data-zh="策略">Policy</th>
             <th scope="col" data-zh="任务">Task</th>
-            <th scope="col" data-zh="成功 / 总数">Successes / Trials</th>
-            <th scope="col" data-zh="成功率">Success rate</th>
+            <th scope="col" class="range"><span>SFT</span> → <span>ODE</span> <small>0–100%</small></th>
+            <th scope="col"><button type="button" data-sort="sft">SFT</button></th>
+            <th scope="col"><button type="button" data-sort="ode">RL · ODE</button></th>
+            <th scope="col"><button type="button" data-sort="gain" data-zh="提升">Gain</button><small data-zh="百分点">pp</small></th>
+            <th scope="col"><button type="button" data-sort="peak" data-zh="训练峰值">RL peak</button></th>
           </tr>
         </thead>
         <tbody></tbody>
+        <tfoot></tfoot>
       </table>
     </div>
+    <p id="score-note" data-zh="点击任务查看成功条件。提升为在线 RL 的 ODE 评测成功率减去 SFT 成功率。训练峰值单独列出，不参与提升计算。">Select a task to see its success criteria. Gain is the difference between online RL at ODE evaluation and SFT, in percentage points. Training peaks are reported separately.</p>
+    <div class="score-method">
+      <h2 data-zh="如何读这张表">Reading the results</h2>
+      <dl>
+        <dt data-zh="单项成功率">Task success rate</dt>
+        <dd data-zh="每个环境中的每个回合计一次。成功率等于成功回合数除以成功、失败和超时的回合总数。表中仅提供百分比，未列出各项评测的回合数或置信区间。">Each episode in each environment counts as one trial. Divide successful trials by the total number of successes, failures and timeouts. The reported percentages do not include trial counts or confidence intervals.</dd>
+        <dt data-zh="评测与训练">Evaluation and training</dt>
+        <dd data-zh="两组评测均使用 π0.5 策略。SFT 是监督微调基线。RL · ODE 是在线强化学习后单独运行 ODE 评测得到的成功率。训练峰值是训练期间记录到的最高采样成功率。">Both evaluations use the π0.5 policy. SFT is the supervised fine-tuning baseline. RL · ODE reports a separate evaluation after online reinforcement learning. RL peak is the highest rollout success rate observed during training.</dd>
+        <dt data-zh="覆盖范围与平均值">Coverage and averages</dt>
+        <dd id="averaging"></dd>
+        <dt data-zh="未报告的结果">Missing results</dt>
+        <dd data-zh="破折号表示未报告，待补充表示结果尚未公布。两者均不按零分计算。">A dash marks an unreported score. Pending means a result is expected. Neither counts as zero.</dd>
+      </dl>
+    </div>
   </main>
+  <footer class="shell"></footer>
 </body>
 </html>
