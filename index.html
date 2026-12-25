@@ -188,7 +188,7 @@
             <div><h3>Isaac RTX</h3><p data-zh="使用光线追踪呈现材质、反射和阴影。">Ray tracing captures surface materials, reflections and shadows.</p></div>
             <div hidden><h3>OVRTX</h3><p data-zh="随场景更新几何形状，呈现液面和布料的变化。">OVRTX updates geometry as liquid surfaces and cloth change shape.</p></div>
             <div hidden><h3>MuJoCo OpenGL</h3><p data-zh="本版支持刚体与铰接物体渲染。">This renderer supports rigid bodies and articulated objects.</p></div>
-            <div hidden><h3>LambdaSim</h3><p data-zh="在 NVIDIA 显卡上原生渲染仿真场景。">LambdaSim renders simulated scenes natively on NVIDIA GPUs.</p></div>
+            <div hidden><h3>LambdaRender</h3><p data-zh="在 NVIDIA 显卡上原生渲染仿真场景。">LambdaRender renders simulated scenes natively on NVIDIA GPUs.</p></div>
             <div hidden><h3>Newton</h3><p data-zh="桌面和移动任务默认使用 Newton MJWarp 求解接触与关节运动。">Newton MJWarp handles contact and joint motion in tabletop and mobile tasks.</p></div>
             <div hidden><h3>MuJoCo</h3><p data-zh="在 AutoBio 任务中求解夹爪、试管和管盖的接触。">MuJoCo handles contact between grippers, tubes and caps in AutoBio tasks.</p></div>
             <div hidden><h3>PhysX</h3><p data-zh="快速采集时可搭配 MuJoCo OpenGL 渲染刚体和铰接物体。">For fast collection, PhysX simulates rigid and articulated objects while MuJoCo OpenGL renders them.</p></div>
@@ -205,7 +205,7 @@
             <button type="button" data-engine="isaac" aria-pressed="true" aria-controls="engine-detail">Isaac RTX</button>
             <button type="button" data-engine="ovrtx" aria-pressed="false" aria-controls="engine-detail">OVRTX</button>
             <button type="button" data-engine="opengl" aria-pressed="false" aria-controls="engine-detail">MuJoCo</button>
-            <button type="button" data-engine="lambdarender" aria-pressed="false" aria-controls="engine-detail">LambdaSim</button>
+            <button type="button" data-engine="lambdarender" aria-pressed="false" aria-controls="engine-detail">LambdaRender</button>
           </div>
           <svg class="traces" preserveAspectRatio="none" viewBox="0 0 600 64" aria-hidden="true">
             <path pathLength="100" d="M300 64 C300 22 75 42 75 0"/>
@@ -246,7 +246,7 @@
           <button type="button" aria-pressed="true" data-source="isaac_rtx">Isaac RTX</button>
           <button type="button" aria-pressed="false" data-source="ovrtx">OVRTX</button>
           <button type="button" aria-pressed="false" data-source="mujoco">MuJoCo</button>
-          <button type="button" aria-pressed="false" data-source="lambdasim">LambdaSim</button>
+          <button type="button" aria-pressed="false" data-source="lambdasim">LambdaRender</button>
           <button type="button" aria-pressed="false" id="compare-renders" data-zh="对比渲染">Compare</button>
         </div>
         <div class="switcher" id="camera-kind" role="group" aria-labelledby="camera-title">
@@ -386,7 +386,7 @@
                     <option value="isaac_rtx">Isaac RTX</option>
                     <option value="ovrtx">OVRTX</option>
                     <option value="mujoco">MuJoCo</option>
-                    <option value="lambdasim">LambdaSim</option>
+                    <option value="lambdasim">LambdaRender</option>
                   </select>
                 </label>
                 <span id="fixed-renderer" hidden>Isaac RTX</span>

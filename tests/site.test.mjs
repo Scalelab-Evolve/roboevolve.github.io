@@ -203,9 +203,11 @@ test('comparison offers the same camera for independent recordings', () => {
   assert.deepEqual(demos.map(m => m[1]).sort(), renderers.filter(r => seconds(laptop, r)).sort());
 });
 
-test('LambdaSim recordings remain available in renderer comparisons', () => {
+test('LambdaRender recordings remain available in renderer comparisons', () => {
   const html = read('index.html');
-  assert.ok(html.includes('data-source="lambdasim"'));
+  assert.ok(html.includes('<h3>LambdaRender</h3>'));
+  assert.ok(html.includes('data-source="lambdasim">LambdaRender</button>'));
+  assert.ok(html.includes('<option value="lambdasim">LambdaRender</option>'));
   assert.doesNotMatch(html, /id="native-(rendering|shots)"/);
   for (const task of tasks) {
     assert.equal(task.comparison.modes.includes('lambdasim'), Boolean(task.lambdasimSeconds), task.id);
@@ -411,7 +413,7 @@ test('renderers and physics backends sit on opposite sides of Fabric', () => {
   const map = read('index.html').split('class="engine-map"')[1].split('</figure>')[0];
   const [rendering, physics] = map.split('class="core"');
   const names = block => [...block.matchAll(/<button[^>]+>([^<]+)<\/button>/g)].map(m => m[1]);
-  assert.deepEqual(names(rendering), ['Isaac RTX', 'OVRTX', 'MuJoCo', 'LambdaSim']);
+  assert.deepEqual(names(rendering), ['Isaac RTX', 'OVRTX', 'MuJoCo', 'LambdaRender']);
   assert.match(physics, /Fabric/);
   assert.deepEqual(names(physics), ['Newton', 'MuJoCo', 'PhysX', 'LambdaSim']);
 });
