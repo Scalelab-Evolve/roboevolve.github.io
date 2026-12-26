@@ -64,14 +64,14 @@ test('the leaderboard covers each task exactly once and preserves missing scores
   for (const { id, name, sft, peak, ode } of scores) {
     assert.ok(name && Number.isFinite(sft), id);
     for (const rate of [sft, peak, ode]) {
-      if (rate === null || rate === 'pending') continue;
+      if (rate === null) continue;
       assert.ok(Number.isFinite(rate) && rate >= 0 && rate <= 100, id);
     }
   }
   assert.match(read('leaderboard.html'), /<strong>π0\.5<\/strong>/);
   assert.equal(scores.at(-1).id, 'autobio_screw_loose');
-  assert.equal(scores.filter(row => Number.isFinite(row.peak)).length, 7);
-  assert.equal(scores.find(row => row.id === 'put_bottles_dustbin_mobile').peak, 'pending');
+  assert.equal(scores.filter(row => Number.isFinite(row.peak)).length, 8);
+  assert.equal(scores.find(row => row.id === 'put_bottles_dustbin_mobile').peak, 70.12);
   assert.equal(scores.find(row => row.id === 'open_microwave').ode, 100);
 });
 
@@ -81,7 +81,7 @@ test('averages use matched tasks and leave incomplete columns blank', () => {
   assert.equal(paired.count, 8);
   assert.equal(paired.sft.toFixed(2), '42.25');
   assert.equal(paired.ode.toFixed(2), '74.63');
-  assert.equal(paired.peak, null);
+  assert.equal(paired.peak.toFixed(2), '69.63');
   assert.equal(all.count, 10);
   assert.equal(all.sft.toFixed(2), '45.40');
   assert.equal(all.ode, null);

@@ -56,7 +56,7 @@ function addRates(row, rates, mean = false) {
     const cell = row.insertCell();
     if (!Number.isFinite(value)) {
       cell.className = 'missing';
-      cell.textContent = value === 'pending' ? label('Pending', '待补充') : '—';
+      cell.textContent = '—';
     } else if (key === 'gain') {
       cell.textContent = signed(value, mean ? 2 : 0);
     } else {

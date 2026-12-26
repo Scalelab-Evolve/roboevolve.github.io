@@ -1,11 +1,11 @@
-// Success rates in percent. null means unreported, 'pending' means a result is expected.
+// Success rates in percent. null means unreported.
 const scores = [
   { id: 'turn_switch', name: 'Turn Switch', sft: 62, peak: 95.70, ode: 97 },
   { id: 'open_laptop', name: 'Open Laptop', sft: 72, peak: 95.31, ode: 92 },
   { id: 'open_microwave', name: 'Open Microwave', sft: 26, peak: 96.88, ode: 100 },
   { id: 'put_object_cabinet', name: 'Put Object Cabinet', sft: 48, peak: 80.47, ode: 85 },
   { id: 'autobio_transfer_tube', name: 'Autobio Transfer Tube', sft: 16, peak: 30.47, ode: 37 },
-  { id: 'put_bottles_dustbin_mobile', name: 'Mobile Put Bottles Dustbin', sft: 66, peak: 'pending', ode: 90 },
+  { id: 'put_bottles_dustbin_mobile', name: 'Mobile Put Bottles Dustbin', sft: 66, peak: 70.12, ode: 90 },
   { id: 'place_pizza_oven_mobile', name: 'Mobile Place Pizza Oven', sft: 12, peak: 15.23, ode: 27 },
   { id: 'pour_drink', name: 'Pour Drink', sft: 36, peak: 72.85, ode: 69 },
   { id: 'fold_cloth', name: 'Fold Cloth', sft: 97, peak: null, ode: null },
