@@ -81,4 +81,5 @@ window.addEventListener('hashchange', updateLocaleLink);
 updateLocaleLink();
 if (zh) {
   for (const node of document.querySelectorAll('[data-zh]')) node.textContent = node.dataset.zh;
+  for (const link of document.querySelectorAll('[data-zh-href]')) link.href = link.dataset.zhHref;
 }

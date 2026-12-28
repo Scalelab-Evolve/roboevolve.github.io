@@ -30,6 +30,16 @@ test('both pages reference existing files and in-page anchors', () => {
   }
 });
 
+test('the cover credits both development partners in English and Chinese', () => {
+  const credit = read('index.html').split('class="collaboration"')[1].split('</p>')[0];
+  assert.ok(credit.includes('data-zh="项目共创">Joint development'));
+  assert.ok(credit.includes('href="https://github.com/Scalelab-Evolve"'));
+  assert.ok(credit.includes('>ScaleLab</a>'));
+  assert.ok(credit.includes('href="https://en.mthreads.com/"'));
+  assert.ok(credit.includes('data-zh-href="https://www.mthreads.com/"'));
+  assert.ok(credit.includes('data-zh="摩尔线程">Moore Threads'));
+});
+
 test('both pages have a shared footer with a working return target', () => {
   for (const name of ['index.html', 'leaderboard.html']) {
     const html = read(name);
