@@ -82,4 +82,5 @@ updateLocaleLink();
 if (zh) {
   for (const node of document.querySelectorAll('[data-zh]')) node.textContent = node.dataset.zh;
   for (const link of document.querySelectorAll('[data-zh-href]')) link.href = link.dataset.zhHref;
+  for (const image of document.querySelectorAll('[data-zh-alt]')) image.alt = image.dataset.zhAlt;
 }

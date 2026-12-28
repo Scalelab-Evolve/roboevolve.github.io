@@ -10,6 +10,8 @@
 *.jpg
 *.jpeg
 *.png
+!/ui/brand/scalelab.png
+!/ui/brand/moore-threads.png
 *.webp
 *.woff2
 *.log

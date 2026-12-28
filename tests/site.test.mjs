@@ -34,10 +34,12 @@ test('the cover credits both development partners in English and Chinese', () =>
   const credit = read('index.html').split('class="collaboration"')[1].split('</p>')[0];
   assert.ok(credit.includes('data-zh="项目共创">Joint development'));
   assert.ok(credit.includes('href="https://github.com/Scalelab-Evolve"'));
-  assert.ok(credit.includes('>ScaleLab</a>'));
+  assert.ok(credit.includes('src="ui/brand/scalelab.png"'));
+  assert.ok(credit.includes('>ScaleLab'));
   assert.ok(credit.includes('href="https://en.mthreads.com/"'));
   assert.ok(credit.includes('data-zh-href="https://www.mthreads.com/"'));
-  assert.ok(credit.includes('data-zh="摩尔线程">Moore Threads'));
+  assert.ok(credit.includes('src="ui/brand/moore-threads.png"'));
+  assert.ok(credit.includes('alt="Moore Threads" data-zh-alt="摩尔线程"'));
 });
 
 test('both pages have a shared footer with a working return target', () => {
